@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compétences — Louinel Jocelyn</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-hero {
+    padding: 140px 0 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93,202,165,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tabs-wrapper {
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 68px;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 50;
+  }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 16px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: var(--font-sans);
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { color: var(--accent-bright); border-bottom-color: var(--accent-bright); }
+  .tab-panel { display: none; padding: 72px 0; }
+  .tab-panel.active { display: block; }
+
+  .skills-intro {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 820px;
+    border-left: 3px solid var(--accent-bright);
+    padding-left: 24px;
+    margin-bottom: 48px;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tool-icon { font-size: 24px; margin-bottom: 10px; }
+  .tool-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .tool-category { font-size: 11px; color: var(--text-muted); }
+  .tool-bar-wrap { margin-top: 8px; height: 3px; background: var(--bg-elevated); border-radius: 2px; overflow: hidden; }
+  .tool-bar {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.8s ease;
+  }
+  .tool-card.bar-visible .tool-bar { transform: scaleX(1); }
+
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .domain-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    transition: border-color 0.2s ease;
+  }
+  .domain-card:hover { border-color: var(--border-strong); }
+  .domain-card .d-icon { font-size: 20px; margin-bottom: 12px; }
+  .domain-card h3 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 10px; }
+  .domain-card li {
+    font-size: 13px; color: var(--text-secondary);
+    padding: 3px 0 3px 14px; position: relative;
+  }
+  .domain-card li::before { content: '·'; position: absolute; left: 0; color: var(--accent-bright); }
+
+  .soft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .soft-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: border-color 0.2s ease;
+  }
+  .soft-card:hover { border-color: var(--border-strong); }
+  .soft-card .s-icon { font-size: 22px; margin-bottom: 12px; }
+  .soft-card h3 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; }
+  .soft-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s ease;
+    text-decoration: none;
+  }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-logo {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .cert-info { flex: 1; min-width: 0; }
+  .cert-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; line-height: 1.4; }
+  .cert-meta { font-size: 12px; color: var(--text-muted); }
+  .cert-link { font-size: 11px; color: var(--accent); margin-top: 4px; display: inline-block; }
+  .cert-placeholder {
+    border: 1px dashed var(--border);
+    background: transparent;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 13px; color: var(--text-muted);
+    padding: 32px; border-radius: var(--radius-md);
+    grid-column: 1 / -1; text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .domains-grid { grid-template-columns: 1fr 1fr; }
+    .soft-grid { grid-template-columns: 1fr 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .domains-grid { grid-template-columns: 1fr; }
+    .soft-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <div class="logo">Louinel <span>Jocelyn</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li class="has-dropdown">
+          <a href="a-propos.html">À propos</a>
+          <div class="dropdown">
+            <a href="a-propos.html#academique">Parcours académique</a>
+            <a href="a-propos.html#professionnel">Parcours professionnel</a>
+            <a href="a-propos.html#informations">Informations personnelles</a>
+          </div>
+        </li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="competences.html" class="active">Compétences</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Expertise</span>
+    <h1 class="section-title" style="font-size:42px;">Compétences</h1>
+    <p style="font-size:17px; color:var(--text-secondary); max-width:600px;">
+      Une combinaison de compétences techniques approfondies et de qualités humaines
+      au service de la donnée et de la prise de décision.
+    </p>
+  </div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="container">
+    <span class="tabs-scroll-hint" aria-hidden="true">›</span>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="hard">Hard Skills</button>
+      <button class="tab-btn" role="tab" data-tab="soft">Soft Skills</button>
+      <button class="tab-btn" role="tab" data-tab="certifications">Certifications</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HARD SKILLS ========== -->
+<div class="tab-panel active" id="panel-hard">
+  <div class="container">
+
+    <p class="skills-intro reveal">
+      Je possède une solide expertise en analyse de données, modélisation statistique et visualisation.
+      Mon parcours professionnel m'a permis de maîtriser des outils que j'utilise efficacement pour
+      automatiser des processus, créer des bases de données, produire des tableaux de bord interactifs
+      et générer des rapports à forte valeur ajoutée. Grâce à ma formation en data science, je suis
+      également compétent en apprentissage automatique, en analyse de séries temporelles, en économétrie
+      et en prévisions statistiques.
+    </p>
+
+    <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:16px;">Outils & langages</p>
+    <div class="tools-grid">
+      <div class="tool-card reveal">
+        <div class="tool-icon">🐍</div>
+        <div class="tool-name">Python</div>
+        <div class="tool-category">Analyse & ML</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:95%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">🗄️</div>
+        <div class="tool-name">SQL</div>
+        <div class="tool-category">Bases de données</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:92%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">📊</div>
+        <div class="tool-name">Power BI</div>
+        <div class="tool-category">Visualisation</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:90%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">📗</div>
+        <div class="tool-name">Excel / VBA</div>
+        <div class="tool-category">Analyse & automatisation</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:95%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">🗃️</div>
+        <div class="tool-name">PostgreSQL / MySQL</div>
+        <div class="tool-category">SGBD</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:85%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">📉</div>
+        <div class="tool-name">Dash Plotly</div>
+        <div class="tool-category">Dashboards web</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:80%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">📋</div>
+        <div class="tool-name">SPSS</div>
+        <div class="tool-category">Statistiques</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:82%"></div></div>
+      </div>
+      <div class="tool-card reveal">
+        <div class="tool-icon">🗂️</div>
+        <div class="tool-name">Access</div>
+        <div class="tool-category">Bases de données</div>
+        <div class="tool-bar-wrap"><div class="tool-bar" style="width:78%"></div></div>
+      </div>
+    </div>
+
+    <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:16px;">Domaines d'expertise</p>
+    <div class="domains-grid">
+      <div class="domain-card reveal">
+        <div class="d-icon">🤖</div>
+        <h3>Apprentissage automatique</h3>
+        <ul>
+          <li>Régression, Classification</li>
+          <li>Réseaux de neurones, SVM, K-NN</li>
+          <li>K-means, Clustering, PCA</li>
+          <li>Apprentissage par renforcement</li>
+        </ul>
+      </div>
+      <div class="domain-card reveal">
+        <div class="d-icon">📈</div>
+        <h3>Analyse statistique</h3>
+        <ul>
+          <li>Modélisation statistique avancée</li>
+          <li>Séries temporelles & prévisions</li>
+          <li>Économétrie (Logit, Probit, VAR)</li>
+          <li>Statistique bayésienne</li>
+        </ul>
+      </div>
+      <div class="domain-card reveal">
+        <div class="d-icon">🔄</div>
+        <h3>Data Engineering</h3>
+        <ul>
+          <li>ETL (Extract, Transform, Load)</li>
+          <li>Création & gestion de bases de données</li>
+          <li>Automatisation de rapports</li>
+          <li>Intégration multi-sources</li>
+        </ul>
+      </div>
+      <div class="domain-card reveal">
+        <div class="d-icon">📊</div>
+        <h3>Visualisation & BI</h3>
+        <ul>
+          <li>Tableaux de bord interactifs</li>
+          <li>Power BI, Dash Plotly, Looker Studio</li>
+          <li>KPIs & reporting décisionnel</li>
+          <li>Communication de résultats</li>
+        </ul>
+      </div>
+      <div class="domain-card reveal">
+        <div class="d-icon">🏦</div>
+        <h3>Finance & risque</h3>
+        <ul>
+          <li>Scoring de crédit</li>
+          <li>Modèles prédictifs financiers</li>
+          <li>Analyse PNL (profit & loss)</li>
+          <li>Prévision de revenus & transactions</li>
+        </ul>
+      </div>
+      <div class="domain-card reveal">
+        <div class="d-icon">📋</div>
+        <h3>Suivi & évaluation</h3>
+        <ul>
+          <li>Conception de systèmes S&E</li>
+          <li>Enquêtes statistiques (ODK)</li>
+          <li>Cadre logique & indicateurs</li>
+          <li>Rapports pour ONG & institutions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SOFT SKILLS ========== -->
+<div class="tab-panel" id="panel-soft">
+  <div class="container">
+
+    <p class="skills-intro reveal">
+      Reconnu pour ma capacité à collaborer efficacement au sein d'équipes pluridisciplinaires
+      et à communiquer des résultats complexes de manière claire et adaptée à différents publics.
+      Curieux, rigoureux et doté d'un esprit d'analyse aiguisé, j'aborde chaque projet avec méthode
+      et esprit critique. Ma capacité d'adaptation, combinée à une volonté continue d'apprentissage,
+      me permet d'évoluer dans des environnements dynamiques et exigeants.
+    </p>
+
+    <div class="soft-grid">
+      <div class="soft-card reveal">
+        <div class="s-icon">🤝</div>
+        <h3>Collaboration & travail en équipe</h3>
+        <p>Capacité à travailler efficacement au sein d'équipes pluridisciplinaires, en contribuant activement à la dynamique collective et à l'atteinte des objectifs communs.</p>
+      </div>
+      <div class="soft-card reveal">
+        <div class="s-icon">💬</div>
+        <h3>Communication des résultats</h3>
+        <p>Aptitude à traduire des analyses complexes en messages clairs, adaptés à des publics variés — décideurs, équipes techniques ou partenaires non spécialisés.</p>
+      </div>
+      <div class="soft-card reveal">
+        <div class="s-icon">🔍</div>
+        <h3>Rigueur & esprit analytique</h3>
+        <p>Approche méthodique et esprit critique aiguisé dans le traitement de chaque problématique, garantissant la fiabilité et la précision des analyses produites.</p>
+      </div>
+      <div class="soft-card reveal">
+        <div class="s-icon">💡</div>
+        <h3>Initiative & innovation</h3>
+        <p>Sens de l'initiative permettant d'identifier rapidement les besoins d'une organisation et de proposer des solutions innovantes, basées sur les données.</p>
+      </div>
+      <div class="soft-card reveal">
+        <div class="s-icon">🔄</div>
+        <h3>Adaptabilité</h3>
+        <p>Capacité d'adaptation rapide à des environnements dynamiques, de nouvelles technologies et des contextes organisationnels variés, avec une volonté continue d'apprentissage.</p>
+      </div>
+      <div class="soft-card reveal">
+        <div class="s-icon">🧩</div>
+        <h3>Résolution de problèmes</h3>
+        <p>Capacité à identifier les enjeux clés, à structurer une approche de résolution et à mobiliser les données pertinentes pour apporter des réponses concrètes et efficaces.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<div class="tab-panel" id="panel-certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Certifications</span>
+      <h2 class="section-title">Formations certifiantes</h2>
+      <p class="section-subtitle">15+ certifications obtenues auprès d'institutions reconnues mondialement.</p>
+    </div>
+        <div class="cert-grid">
+
+      <!-- ===== MIT / edX ===== -->
+      <div style="grid-column:1/-1; margin: 8px 0 4px;">
+        <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">MIT · edX</p>
+      </div>
+
+      <a href="https://credentials.edx.org/credentials/7d00208404124d85b3b07e8cabf810e9/" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🎓</div>
+        <div class="cert-info">
+          <div class="cert-title">MicroMasters — Statistics and Data Science</div>
+          <div class="cert-meta">MIT · edX · Mai 2024</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://courses.edx.org/certificates/051adbf43b2a421ebb54533c5ec7e940" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📐</div>
+        <div class="cert-info">
+          <div class="cert-title">Capstone Exam in Statistics and Data Science</div>
+          <div class="cert-meta">MIT · edX · Mai 2024</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://courses.edx.org/certificates/697651a2f222475f8ad8e03274235aab" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📉</div>
+        <div class="cert-info">
+          <div class="cert-title">Data Analysis: Statistical Modeling and Computation in Applications</div>
+          <div class="cert-meta">MIT · edX · Mai 2023</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://courses.edx.org/certificates/234dcecd523646e9b1073b8c1581709a" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📈</div>
+        <div class="cert-info">
+          <div class="cert-title">Fundamentals of Statistics</div>
+          <div class="cert-meta">MIT · edX · Novembre 2023</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://courses.edx.org/certificates/2c39461df5454ae684990e4f62f639cd" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🤖</div>
+        <div class="cert-info">
+          <div class="cert-title">Machine Learning with Python — From Linear Models to Deep Learning</div>
+          <div class="cert-meta">MIT · edX · Août 2022</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://courses.edx.org/certificates/d2f125136d1242a8b3b220d5394a0a10" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🎲</div>
+        <div class="cert-info">
+          <div class="cert-title">Probability — The Science of Uncertainty and Data</div>
+          <div class="cert-meta">MIT · edX · Mai 2022</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <!-- ===== Davidson / edX ===== -->
+      <div style="grid-column:1/-1; margin: 16px 0 4px;">
+        <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Davidson College · edX</p>
+      </div>
+
+      <a href="https://courses.edx.org/certificates/6be5729d2afa41d4bceacb6e5975e21a" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📊</div>
+        <div class="cert-info">
+          <div class="cert-title">Analyzing and Visualizing Data with Power BI</div>
+          <div class="cert-meta">Davidson College · edX · Août 2024</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <!-- ===== University of Michigan / Coursera ===== -->
+      <div style="grid-column:1/-1; margin: 16px 0 4px;">
+        <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">University of Michigan · Coursera</p>
+      </div>
+
+      <a href="https://www.coursera.org/account/accomplishments/specialization/LX348FN94CJL" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🐍</div>
+        <div class="cert-info">
+          <div class="cert-title">Spécialisation en programmation avec Python (5 cours)</div>
+          <div class="cert-meta">University of Michigan · Coursera · Octobre 2020</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.coursera.org/account/accomplishments/verify/PJ87FZXNXA73" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">💻</div>
+        <div class="cert-info">
+          <div class="cert-title">Programming for Everybody (Getting Started with Python)</div>
+          <div class="cert-meta">University of Michigan · Coursera</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.coursera.org/account/accomplishments/verify/8B9D3RRR6LLS" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📋</div>
+        <div class="cert-info">
+          <div class="cert-title">Python Data Structures</div>
+          <div class="cert-meta">University of Michigan · Coursera</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.coursera.org/account/accomplishments/verify/JU6RR78XBWY4" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🌐</div>
+        <div class="cert-info">
+          <div class="cert-title">Using Python to Access Web Data</div>
+          <div class="cert-meta">University of Michigan · Coursera</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.coursera.org/account/accomplishments/verify/3WS983S5LY66" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🗄️</div>
+        <div class="cert-info">
+          <div class="cert-title">Using Databases with Python</div>
+          <div class="cert-meta">University of Michigan · Coursera</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.coursera.org/account/accomplishments/verify/9L8HT4VR69LP" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🔬</div>
+        <div class="cert-info">
+          <div class="cert-title">Capstone: Retrieving, Processing, and Visualizing Data with Python</div>
+          <div class="cert-meta">University of Michigan · Coursera</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <!-- ===== Udemy ===== -->
+      <div style="grid-column:1/-1; margin: 16px 0 4px;">
+        <p style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Udemy</p>
+      </div>
+
+      <a href="https://www.udemy.com/certificate/UC-c1163656-8c4d-400e-b3a7-cd1d0214b2a0/" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">🗄️</div>
+        <div class="cert-info">
+          <div class="cert-title">SQL Data Analysis</div>
+          <div class="cert-meta">Udemy · Février 2022</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+      <a href="https://www.udemy.com/certificate/UC-7aa26433-fdf0-44f2-92fc-d294fbeaaeca/" target="_blank" class="cert-card reveal">
+        <div class="cert-logo">📉</div>
+        <div class="cert-info">
+          <div class="cert-title">Interactive Python Dashboards with Plotly and Dash</div>
+          <div class="cert-meta">Udemy · Avril 2021</div>
+          <span class="cert-link">Voir le certificat →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<section style="padding: 48px 0; border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="contact-cta">
+      <div>
+        <strong>Travaillons ensemble</strong>
+        <p>Disponible pour des missions de consulting, des collaborations ou des opportunités professionnelles.</p>
+      </div>
+      <a href="a-propos.html#informations" class="btn btn-primary">Me contacter →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Louinel Jocelyn. Tous droits réservés.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/louineljo" target="_blank" aria-label="Instagram"></a>
+      <a href="http://www.linkedin.com/in/louinel-jocelyn-31b60387" target="_blank" aria-label="LinkedIn"></a>
+      <a href="https://www.facebook.com/louinel.jocelyn" target="_blank" aria-label="Facebook"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  function activateTab(tabId) {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    const btn = document.querySelector(`[data-tab="${tabId}"]`);
+    const panel = document.getElementById(`panel-${tabId}`);
+    if (btn) btn.classList.add('active');
+    if (panel) {
+      panel.classList.add('active');
+      window.history.replaceState(null, '', `#${tabId}`);
+      setTimeout(() => {
+        panel.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+        panel.querySelectorAll('.tool-card').forEach(card => card.classList.add('bar-visible'));
+      }, 80);
+    }
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => activateTab(tab.dataset.tab)));
+
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.querySelector(`[data-tab="${hash}"]`)) {
+    activateTab(hash);
+  } else {
+    document.querySelectorAll('#panel-hard .reveal').forEach(el => el.classList.add('visible'));
+    setTimeout(() => {
+      document.querySelectorAll('#panel-hard .tool-card').forEach(c => c.classList.add('bar-visible'));
+    }, 200);
+  }
+</script>
+
+</body>
+</html>

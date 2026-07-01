@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Louinel Jocelyn — Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  #particle-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  #formula-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .floating-formula {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    white-space: nowrap;
+    animation: drift linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes drift {
+    0%   { transform: translateY(0) translateX(0); }
+    50%  { transform: translateY(-30px) translateX(15px); }
+    100% { transform: translateY(0) translateX(0); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-content .eyebrow {
+    font-family: var(--font-mono);
+  }
+
+  .hero-content h1 {
+    font-size: 52px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #e8edf7 0%, #5dcaa5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-content p.tagline {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .hero .social-links {
+    justify-content: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-hint .line {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--accent-bright), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+
+  .stats-grid .stat-value {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+  }
+
+  .stats-grid .stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .preview-card .icon-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .preview-card h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .preview-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .preview-card a {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .hero-content h1 { font-size: 34px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .preview-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <div class="logo">Louinel <span>Jocelyn</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Accueil</a></li>
+        <li class="has-dropdown">
+          <a href="a-propos.html">À propos</a>
+          <div class="dropdown">
+            <a href="a-propos.html#academique">Parcours académique</a>
+            <a href="a-propos.html#professionnel">Parcours professionnel</a>
+            <a href="a-propos.html#informations">Informations personnelles</a>
+          </div>
+        </li>
+        <li><a href="projets.html">Projets</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div id="formula-layer"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content container">
+    <span class="eyebrow">Data Science &amp; Ingénierie Mathématique</span>
+    <h1>Louinel Jocelyn</h1>
+    <p class="tagline">Analyste / Scientifique de données passionné par la transformation des données complexes en solutions exploitables.</p>
+    <div class="hero-actions">
+      <a href="a-propos.html#informations" class="btn btn-primary">Me contacter</a>
+    <a href="https://drive.google.com/open?id=1-hxWkKkAPMg1eTfHivcn4WsbrzhwIOlh" target="_blank" class="btn btn-ghost">Télécharger mon CV</a>
+    </div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/louineljo" target="_blank" aria-label="Instagram"></a>
+      <a href="http://www.linkedin.com/in/louinel-jocelyn-31b60387" target="_blank" aria-label="LinkedIn"></a>
+      <a href="https://www.facebook.com/louinel.jocelyn" target="_blank" aria-label="Facebook"></a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Découvrir</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-value">9+</div>
+        <div class="stat-label">Ans d'expérience en analyse de données</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-value">M2</div>
+        <div class="stat-label">Data Science &amp; Ingénierie Mathématique</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-value">15+</div>
+        <div class="stat-label">Certifications (MIT, EDX, Coursera...)</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-value">50+</div>
+        <div class="stat-label">Rapports statistiques produits</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-value">10+</div>
+        <div class="stat-label">Tableaux de bord déployés</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Explorer</span>
+      <h2 class="section-title">Naviguer dans le portfolio</h2>
+      <p class="section-subtitle">Un aperçu de mon parcours, mes projets et mes compétences en science des données.</p>
+    </div>
+    <div class="preview-grid">
+      <div class="card preview-card reveal">
+        <div class="icon-badge">◆</div>
+        <h3>Parcours académique</h3>
+        <p>Master Data Science et Ingénierie Mathématique à l'Université de Dschang, formation régionale AUF.</p>
+        <a href="a-propos.html#academique">Voir le parcours →</a>
+      </div>
+      <div class="card preview-card reveal">
+        <div class="icon-badge">▦</div>
+        <h3>Projets</h3>
+        <p>Des projets concrets en analyse de données, machine learning et visualisation.</p>
+        <a href="projets.html">Voir les projets →</a>
+      </div>
+      <div class="card preview-card reveal">
+        <div class="icon-badge">✶</div>
+        <h3>Compétences</h3>
+        <p>Python, statistiques avancées, machine learning, bases de données et outils de data science.</p>
+        <a href="competences.html">Voir les compétences →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Louinel Jocelyn. Tous droits réservés.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/louineljo" target="_blank" aria-label="Instagram"></a>
+      <a href="http://www.linkedin.com/in/louinel-jocelyn-31b60387" target="_blank" aria-label="LinkedIn"></a>
+      <a href="https://www.facebook.com/louinel.jocelyn" target="_blank" aria-label="Facebook"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  initFloatingFormulas('formula-layer');
+  initParticleNetwork('particle-canvas', {
+    particleCount: 130,
+    maxDistance: 160,
+    speed: 0.3,
+    reactToMouse: true
+  });
+</script>
+
+</body>
+</html>
